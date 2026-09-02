@@ -81,7 +81,12 @@ def gerar_hifenizacao_definitiva(arquivo_entrada):
     with open(arquivo_saida, "w", encoding="utf-8") as f:
         f.write("% Lista definitiva para evitar quebra de encontros vocálicos\n")
         f.write("\\hyphenation{\n")
-        for p in sorted(hifenizacoes_finais, key=str.lower):
+        # A chave tem de desempatar: «Autor» e «autor» empatam em str.lower, e
+        # o desempate cairia na ordem do set, que muda a cada execução (hash
+        # randomizado). Duas rodadas seguidas davam arquivos diferentes com as
+        # mesmas palavras --- diff falso a cada `make hifens`, em que ninguém
+        # mais distingue a palavra nova da que só trocou de lugar.
+        for p in sorted(hifenizacoes_finais, key=lambda x: (x.lower(), x)):
             f.write(f"  {p}\n")
         f.write("}\n")
 
