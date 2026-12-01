@@ -76,7 +76,7 @@
 \newcommand{\contatos}{}                               % quem pode comentar, resenhar, receber o livro
 % ================================================================
 
-\newcommand{\estado}[1]{\ifboolexpr{test {\ifstrempty{#1}} or test {\ifstrequal{#1}{final}}}{}{\hspace{.5em}{\small\color{provisorio}[#1]}}}
+\newcommand{\estado}[1]{\edef\estadotmp{#1}\ifboolexpr{test {\ifdefempty{\estadotmp}} or test {\ifdefstring{\estadotmp}{final}}}{}{\hspace{.5em}{\small\color{provisorio}[#1]}}}
 \newcommand{\campo}[3][]{\ifdefempty{#3}{}{\textbf{#2} & #3\estado{#1}\\}}
 \newcommand{\bloco}[2]{\ifdefempty{#2}{}{\subsection*{#1}#2\par}}
 \newcommand{\lista}[2]{\ifdefempty{#2}{}{\subsection*{#1}\begin{itemize}[nosep,leftmargin=1.2em]#2\end{itemize}}}
