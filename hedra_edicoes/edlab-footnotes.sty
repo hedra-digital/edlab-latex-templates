@@ -35,13 +35,11 @@
 }
 
 \DeclareOption{chicagofootnotes}{\renewcommand{\footnoterule}{\vfill}
-  % A marca da nota vai em algarismo versal (lining), não em elzevir: no elzevir
-  % os algarismos 3, 4, 5, 7 e 9 descem abaixo da linha e o ponto que vem logo
-  % depois parece sobrescrito. Só a marca muda; o texto da nota segue em elzevir.
-  \newcommand\edlab@notamarca{%
-    \ifdefined\addfontfeature
-      {\addfontfeature{Numbers=Lining}\@thefnmark\edlab@footnotedot}%
-    \else\@thefnmark\edlab@footnotedot\fi}
+  % A marca da nota vai em elzevir, como o texto: o padrão da casa (Brecht),
+  % por decisão do editor em 23/10/2026, estendida a todos os modelos em
+  % 1/12/2026. De 19/8 a 23/10/2026 ia em algarismo versal (Numbers=Lining),
+  % norma que não passou pela mesa de editores.
+  \newcommand\edlab@notamarca{\@thefnmark\edlab@footnotedot}
   \renewcommand\@makefntext[1]{\frenchspacing 
     \parindent 0em% 
     \edlab@notamarca~#1}
