@@ -1,0 +1,124 @@
+% FICHA DO TÍTULO — Hedra
+% ---------------------------------------------------------------
+% Documento interno que o editorial manda ao comercial (Maria) e à
+% comunicação. Nasce na primeira diagramação e é atualizado a cada marco:
+%   1. primeira diagramação   — dados provisórios (a IA preenche, o editor revê)
+%   2. 1ª prova               — título final, data, capa: base da pré-venda
+%   3. prova final            — páginas, lombada e quarta capa definitivas
+%   4. envio à gráfica        — vai junto com o release e o material
+%
+% Como preencher: só o bloco PREENCHER abaixo. Cada campo traz o estado
+% entre colchetes, [provisório] ou [final], para quem recebe saber em que
+% pode confiar. Campo sem informação fica vazio: a linha some sozinha.
+% Compilar: make ficha
+% ---------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+\usepackage[brazilian]{babel}
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{microtype}
+\setmainfont{Minion Pro}
+\IfFileExists{edlab-git.sty}{\usepackage{edlab-git}}{\newcommand{\RevisionInfo}{sem commit}}
+\definecolor{provisorio}{RGB}{200,16,46}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+
+% ================================================================
+% PREENCHER
+% ================================================================
+\newcommand{\versaoficha}{1 — primeira diagramação}   % marco desta versão
+\newcommand{\dataficha}{\today}
+
+% Identificação
+\newcommand{\titulo}{Título do livro}                  \newcommand{\titulost}{provisório}
+\newcommand{\subtitulo}{}
+\newcommand{\titulooriginal}{}
+\newcommand{\autoria}{Nome do autor}
+\newcommand{\traducao}{}                               % tradução de…
+\newcommand{\organizacao}{}                            % organização, apresentação, notas
+\newcommand{\colecao}{}
+\newcommand{\editorresp}{}
+
+% Produto
+\newcommand{\isbn}{}                                   \newcommand{\isbnst}{final}
+\newcommand{\isbnebook}{}
+\newcommand{\formato}{14 × 21 cm}
+\newcommand{\paginas}{}                                \newcommand{\paginasst}{estimado}
+\newcommand{\lombada}{}                                \newcommand{\lombadast}{estimado}
+\newcommand{\acabamento}{brochura}
+\newcommand{\preco}{}                                  \newcommand{\precost}{provisório}
+\newcommand{\lancamento}{}                             \newcommand{\lancamentost}{provisório}
+\newcommand{\bilingue}{}                               % ex.: grego e português, páginas espelhadas
+
+% Classificação
+\newcommand{\assuntos}{}                               % assuntos Thema / BISAC, se houver
+\newcommand{\palavraschave}{}                          % 5 a 10, separadas por ponto e vírgula
+\newcommand{\publico}{}                                % para quem é o livro, em uma frase
+
+% Textos (os de venda; quarta capa e orelha definitivas entram no marco 3)
+\newcommand{\frase}{}                                  % uma linha que venda o livro
+\newcommand{\sinopse}{}                                % até 600 caracteres, sem spoiler
+\newcommand{\sobreautor}{}                             % até 400 caracteres
+\newcommand{\sobretradutor}{}                          % até 400 caracteres
+\newcommand{\diferencial}{}                            % o que esta edição tem que as outras não têm
+\newcommand{\comparaveis}{}                            % 2 a 4 títulos (da casa ou não) que o leitor já conhece
+
+% Comunicação (cresce a cada marco)
+\newcommand{\ganchos}{}                                % datas, efemérides, debates atuais
+\newcommand{\trechos}{}                                % \item «trecho» (p. X) — um por linha
+\newcommand{\carrosseis}{}                             % \item ideia — um por linha
+\newcommand{\contatos}{}                               % quem pode comentar, resenhar, receber o livro
+% ================================================================
+
+\newcommand{\estado}[1]{\edef\estadotmp{#1}\ifboolexpr{test {\ifdefempty{\estadotmp}} or test {\ifdefstring{\estadotmp}{final}}}{}{\hspace{.5em}{\small\color{provisorio}[#1]}}}
+\newcommand{\campo}[3][]{\ifdefempty{#3}{}{\textbf{#2} & #3\estado{#1}\\}}
+\newcommand{\bloco}[2]{\ifdefempty{#2}{}{\subsection*{#1}#2\par}}
+\newcommand{\lista}[2]{\ifdefempty{#2}{}{\subsection*{#1}\begin{itemize}[nosep,leftmargin=1.2em]#2\end{itemize}}}
+
+\begin{document}
+
+{\small\color{gray}Hedra · ficha do título · versão \versaoficha{} · \dataficha{} · \RevisionInfo}
+
+\vspace{4mm}
+{\LARGE\bfseries\titulo}\estado{\titulost}\par
+\ifdefempty{\subtitulo}{}{{\large\itshape\subtitulo}\par}
+\autoria\ifdefempty{\traducao}{}{ · tradução de \traducao}\par
+
+\vspace{2mm}
+\begin{tabular}{@{}>{\raggedright}p{38mm}p{120mm}@{}}
+\campo{Título original}{\titulooriginal}
+\campo{Organização e aparato}{\organizacao}
+\campo{Coleção}{\colecao}
+\campo{Editor responsável}{\editorresp}
+\campo[\isbnst]{ISBN}{\isbn}
+\campo{ISBN do e-book}{\isbnebook}
+\campo{Formato}{\formato}
+\campo[\paginasst]{Páginas}{\paginas}
+\campo[\lombadast]{Lombada}{\lombada}
+\campo{Acabamento}{\acabamento}
+\campo[\precost]{Preço}{\preco}
+\campo[\lancamentost]{Lançamento}{\lancamento}
+\campo{Edição bilíngue}{\bilingue}
+\campo{Assuntos}{\assuntos}
+\campo{Palavras-chave}{\palavraschave}
+\campo{Público}{\publico}
+\end{tabular}
+
+\bloco{Em uma linha}{\frase}
+\bloco{Sinopse}{\sinopse}
+\bloco{O que esta edição traz}{\diferencial}
+\bloco{Sobre o autor}{\sobreautor}
+\bloco{Sobre a tradução}{\sobretradutor}
+\bloco{Para quem gostou de}{\comparaveis}
+\bloco{Ganchos}{\ganchos}
+\lista{Trechos citáveis}{\trechos}
+\lista{Ideias para carrossel e redes}{\carrosseis}
+\bloco{Contatos e indicações}{\contatos}
+
+\end{document}

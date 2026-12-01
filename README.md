@@ -31,6 +31,10 @@ Requer LuaLaTeX (TeX Live), `latexmk` e as fontes do projeto instaladas no
 sistema (Minion Pro, Formular, FS Brabo Pro; `make fonts-update` atualiza o
 cache). O alvo `hifens` (onde existir) precisa de `pip3 install pyphen`.
 
+## Ficha do título e questionário de divulgação
+
+Cada coleção tem uma pasta `marketing/` com a `FICHA.tex` (`cd marketing && make ficha`), a ficha que vai ao comercial e à comunicação desde a primeira diagramação, e o `QUESTIONARIO-DIVULGACAO.docx`, que vai ao tradutor, organizador ou autor na pré-produção. O formato da ficha já vem com o da coleção.
+
 ## Os pacotes `edlab-*`
 
 Cada template carrega uma cópia própria dos `.sty` — não há instalação
