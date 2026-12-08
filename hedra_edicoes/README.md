@@ -1,7 +1,7 @@
 # Template — coleção «hedra edições»
 
 Formato aparado 133 × 210 mm (`largepost`), mancha de **22 paicas**, corpo 11pt
-Minion Pro, entrelinha 13,6pt (`\setSingleSpace{1.03}`), títulos em Formular,
+Minion Pro, entrelinha 13,6pt (a do memoir, sem `\setSingleSpace`), títulos em Formular,
 autoria em FS Brabo Pro.
 
 ## Como usar

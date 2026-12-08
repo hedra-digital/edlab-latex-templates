@@ -54,7 +54,10 @@
 
 \babelprovide[transforms = hyphen.repeat]{portuguese}
 
-\setSingleSpace{1.03}	% entrelinha 13.6pt sobre corpo 11pt
+% Entrelinha: a do memoir para corpo 11, 13,6 pt (mem11.clo), sem
+% \setSingleSpace nem \linespread. O \setSingleSpace{1.03} que estava aqui,
+% com o comentário «entrelinha 13.6pt», dava 14,008 pt (manual de estilo,
+% «Entrelinha»). Tirado em 8/12/2026; medido no log e no PDF (13,55 bp).
 \SingleSpacing
 \parfillskip=0pt plus .75\textwidth	% evita última linha de parágrafo muito curta
 
