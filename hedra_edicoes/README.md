@@ -29,9 +29,11 @@ alvo `hifens` do Makefile.
 | `edlab-toc.sty` | sumário |
 | `Y-publicidade.tex` + `publicidade/` | catálogo e logotipos das coleções |
 
-Cabeço par usa `\parttitle` (definido pelo `\part`); cabeço ímpar usa
-`\leftmark` (capítulo). Em livro sem `\part`, defina `\parttitle` à mão no
-`LIVRO.tex`.
+O padrão da coleção é **sem cabeço** — só o fólio no pé. As duas linhas
+`\makeoddhead`/`\makeevenhead` do `LIVRO.tex` zeram de propósito o que o
+`edlab-sections.sty` define. Para um livro que peça cabeço corrido, ponha o
+conteúdo de volta: `\leftmark` no ímpar (capítulo) e `\parttitle` no par
+(parte; se o livro não tiver `\part`, defina `\parttitle` à mão).
 
 # Primeira diagramação
 

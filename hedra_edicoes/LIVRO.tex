@@ -50,7 +50,9 @@
 			chicagofootnotes			% para notas com número e ponto cf. man. de Chicago
 			]{edlab-footnotes}
 
-			\frenchspacing
+% Espaço inglês (\nonfrenchspacing): espaço maior depois de ponto final.
+% Padrão da casa — não trocar por \frenchspacing.
+\nonfrenchspacing
 
 \babelprovide[transforms = hyphen.repeat]{portuguese}
 
@@ -81,12 +83,15 @@
 
 
 % Estilos
-% Cabeço par = título da parte corrente (\parttitle, ver `edlab-sections.sty`)
-% Cabeço ímpar = título do capítulo corrente (\leftmark)
-% Sem \part no livro, defina aqui o título curto que vai no cabeço par:
-% \renewcommand*\parttitle{Título curto do livro}
-\makeoddhead{baruch}{}{\scshape\MakeLowercase{\scshape\MakeTextLowercase{\leftmark}}}{}
-\makeevenhead{baruch}{}{\scshape\MakeLowercase{\parttitle}}{}
+% Padrão da coleção: SEM cabeço, só o fólio no pé. As duas linhas abaixo
+% zeram, de propósito, os cabeços que o `edlab-sections.sty` define.
+%
+% Para um livro que peça cabeço corrido, ponha o conteúdo de volta:
+%   ímpar = \leftmark    (título do capítulo corrente)
+%   par   = \parttitle   (título da parte corrente; se o livro não tiver
+%                         \part, defina à mão: \renewcommand*\parttitle{...})
+\makeoddhead{baruch}{}{\scshape\MakeLowercase{\scshape\MakeTextLowercase{}}}{}
+\makeevenhead{baruch}{}{\scshape\MakeLowercase{}}{}
 \makeevenfoot{baruch}{}{\footnotesize\thepage}{}
 \makeoddfoot{baruch}{}{\footnotesize\thepage}{}
 \pagestyle{baruch}
