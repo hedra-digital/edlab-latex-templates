@@ -22,9 +22,14 @@
   \kern 2.6\p@}}}
 
 \DeclareOption{chicagofootnotes}{\renewcommand{\footnoterule}{\vfill}
+  % A marca da nota vai em elzevir, como o texto: o padrão da casa (Brecht),
+  % por decisão do editor em 23/10/2026, confirmada para este modelo em
+  % 4/12/2026. A versão em algarismo versal (Numbers=Lining) não passou pela
+  % mesa de editores.
+  \newcommand\edlab@notamarca{\@thefnmark.}
   \renewcommand\@makefntext[1]{\frenchspacing 
     \parindent 0em% 
-    \@thefnmark.~#1}
+    \edlab@notamarca~#1}
     % endnotes
     \newcommand\enoteformat{\parindent 1em\theenmark.~}
     }
